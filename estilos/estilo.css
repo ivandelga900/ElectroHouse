@@ -1,0 +1,50 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial, sans-serif;background:#f9f9f9;color:#333;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1;padding:2em}
+/* estilo para el header */
+/* estilo para el footer */
+header,footer{background:#088694;color:#fff;padding:1em;text-align:center}
+/* estilo para el header */
+.header-content{display:flex;flex-direction:column;align-items:center;gap:.5em}
+nav ul{display:flex;justify-content:center;list-style:none;gap:1em;margin-top:1em}
+nav ul li a{color:#fff;text-decoration:none}
+.nav-toggle{display:none;background:none;border:none;font-size:1.5em;color:#fff;cursor:pointer}
+@media (max-width:768px){
+/* estilo para el header */
+  .header-content{align-items:flex-start}
+  nav ul{display:none;flex-direction:column;background:#088694;padding:1em;border-radius:8px}
+  nav ul.show{display:flex}
+  .nav-toggle{display:block}
+}
+.presentacion,.galeria,.tienda{display:grid;gap:1em;justify-items:center}
+.galeria,.tienda{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.imagen-destacada{width:80%;max-width:600px}
+.logotienda{width:80px}
+.carrusel-pequeno{max-width:600px;margin:2em auto;border-radius:10px;overflow:hidden}
+
+/* estilo para el carrusel (mi clase) */
+.carrusel-principal {
+  max-height: 500px; /* limite de alto para que no tape todo */
+  overflow: hidden;  /* oculto lo que se pasa */
+}
+
+/* Accesibilidad y responsive extra */
+img,video,iframe{max-width:100%;height:auto;display:block}
+a:focus-visible, button:focus-visible{outline:2px dashed #fff; outline-offset:3px}
+
+/* Interacciones básicas */
+a:hover{text-decoration:underline}
+.card, .producto, .galeria img{transition:transform .2s ease, box-shadow .2s ease}
+.card:hover, .producto:hover, .galeria img:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+
+/* Animación sutil de aparición */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .5s ease both}
+
+/* Respetar usuarios con reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+
+/* Prevenir desplazamiento horizontal accidental */
+body{overflow-x:hidden}
